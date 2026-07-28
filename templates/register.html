@@ -1,0 +1,46 @@
+{# templates/register.html — New user registration #}
+{% extends "base.html" %}
+{% block title %}Register · TriageAI{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block content %}
+<div class="auth-layout">
+  <aside class="auth-aside auth-aside--register">
+    <a class="nav-brand" href="{{ url_for('auth.landing') }}">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">Triage<span>AI</span></span>
+    </a>
+    <div class="auth-aside-copy">
+      <h2>Create your triage workspace</h2>
+      <p>Register in seconds, then start assessing patients with the AI agent.</p>
+    </div>
+    <svg class="auth-ecg" viewBox="0 0 400 80" aria-hidden="true">
+      <path d="M0,40 L60,40 L80,40 L95,10 L110,70 L125,25 L140,40 L220,40 L240,40 L255,8 L270,72 L285,22 L300,40 L400,40" />
+    </svg>
+  </aside>
+
+  <main class="auth-main">
+    <form class="auth-form" method="POST" action="{{ url_for('auth.register') }}" autocomplete="on">
+      <p class="auth-kicker">Get started</p>
+      <h1>Register</h1>
+      <p class="auth-sub">Choose a username and password for your account.</p>
+
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required minlength="3" maxlength="80" autofocus placeholder="At least 3 characters" />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required minlength="6" placeholder="At least 6 characters" />
+
+      <label for="confirm_password">Confirm password</label>
+      <input type="password" id="confirm_password" name="confirm_password" required minlength="6" placeholder="Re-enter password" />
+
+      <button type="submit" class="btn btn-primary btn-block">Create account</button>
+
+      <p class="auth-switch">
+        Already have an account?
+        <a href="{{ url_for('auth.login') }}">Login</a>
+      </p>
+    </form>
+  </main>
+</div>
+{% endblock %}

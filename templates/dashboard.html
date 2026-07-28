@@ -1,0 +1,68 @@
+{# templates/dashboard.html — Overview stats and recent cases #}
+{% extends "app_shell.html" %}
+{% block title %}Dashboard · TriageAI{% endblock %}
+{% block page_heading %}Dashboard{% endblock %}
+{% block page_sub %}Live overview of triage volume and urgency{% endblock %}
+
+{% block app_content %}
+<section class="stats-grid">
+  <article class="stat-card">
+    <p class="stat-label">Total Patients</p>
+    <p class="stat-value">{{ total }}</p>
+  </article>
+  <article class="stat-card stat-critical">
+    <p class="stat-label">Critical Cases</p>
+    <p class="stat-value">{{ critical_cases }}</p>
+  </article>
+  <article class="stat-card stat-moderate">
+    <p class="stat-label">Moderate Cases</p>
+    <p class="stat-value">{{ moderate_cases }}</p>
+  </article>
+  <article class="stat-card stat-low">
+    <p class="stat-label">Low Priority</p>
+    <p class="stat-value">{{ low_cases }}</p>
+  </article>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h2>Recent assessments</h2>
+      <p class="panel-hint">Latest five cases saved to the database</p>
+    </div>
+    <a href="{{ url_for('dashboard.assessment') }}" class="btn btn-primary btn-sm">New Assessment</a>
+  </div>
+
+  {% if recent %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Patient</th>
+          <th>Severity</th>
+          <th>Condition</th>
+          <th>Date</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in recent %}
+        <tr>
+          <td class="cell-strong">{{ p.patient_name }}</td>
+          <td><span class="badge badge-{{ p.severity|lower }}">{{ p.severity }}</span></td>
+          <td>{{ p.condition }}</td>
+          <td class="cell-muted">{{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+          <td><a class="link-btn" href="{{ url_for('dashboard.output', patient_id=p.id) }}">View</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-box">
+    <p>No assessments yet.</p>
+    <a href="{{ url_for('dashboard.assessment') }}" class="btn btn-primary">Start first assessment</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

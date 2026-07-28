@@ -1,0 +1,76 @@
+{# templates/output.html — Assessment report #}
+{% extends "app_shell.html" %}
+{% block title %}Report · TriageAI{% endblock %}
+{% block page_heading %}Assessment Report{% endblock %}
+{% block page_sub %}AI triage result for {{ patient.patient_name }}{% endblock %}
+
+{% block app_content %}
+<section class="panel report-panel" id="reportContent">
+  <div class="report-header">
+    <div>
+      <h2>{{ patient.patient_name }}</h2>
+      <p class="muted">{{ patient.age }} yrs · {{ patient.gender }} · {{ patient.created_at.strftime('%Y-%m-%d %H:%M') }} UTC</p>
+    </div>
+    <span class="badge badge-lg badge-{{ patient.severity|lower }}">{{ patient.severity }}</span>
+  </div>
+
+  <div class="report-grid">
+    <article class="report-block">
+      <h3>Patient Summary</h3>
+      <ul class="detail-list">
+        <li><span>Name</span> {{ patient.patient_name }}</li>
+        <li><span>Age</span> {{ patient.age }}</li>
+        <li><span>Gender</span> {{ patient.gender }}</li>
+        <li><span>Duration</span> {{ patient.duration }}</li>
+        <li><span>Diseases</span> {{ patient.diseases }}</li>
+        <li><span>Medications</span> {{ patient.medications }}</li>
+      </ul>
+    </article>
+
+    <article class="report-block">
+      <h3>Symptoms</h3>
+      <p>{{ patient.symptoms }}</p>
+    </article>
+
+    <article class="report-block">
+      <h3>Probable Condition</h3>
+      <p class="emphasis">{{ patient.condition }}</p>
+    </article>
+
+    <article class="report-block">
+      <h3>Emergency Level</h3>
+      <p><span class="badge badge-{{ patient.severity|lower }}">{{ patient.severity }}</span></p>
+    </article>
+
+    <article class="report-block form-full">
+      <h3>Reasoning Summary</h3>
+      <p>{{ patient.reasoning }}</p>
+    </article>
+
+    <article class="report-block">
+      <h3>Recommended Action</h3>
+      <p class="emphasis">{{ patient.recommendation }}</p>
+    </article>
+
+    <article class="report-block">
+      <h3>Confidence Score</h3>
+      <p class="confidence">{{ patient.confidence }}</p>
+    </article>
+
+    <article class="report-block">
+      <h3>Generated Time</h3>
+      <p>{{ patient.created_at.strftime('%Y-%m-%d %H:%M:%S') }} UTC</p>
+    </article>
+  </div>
+
+  <p class="disclaimer">
+    AI decision support only — not a medical diagnosis. Seek professional care when in doubt.
+  </p>
+
+  <div class="form-actions">
+    <button type="button" class="btn btn-secondary" id="downloadReport">Download Report</button>
+    <a href="{{ url_for('dashboard.assessment') }}" class="btn btn-primary">New Assessment</a>
+    <a href="{{ url_for('dashboard.home') }}" class="btn btn-ghost">Dashboard</a>
+  </div>
+</section>
+{% endblock %}

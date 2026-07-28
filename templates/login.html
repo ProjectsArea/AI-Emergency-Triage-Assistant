@@ -1,0 +1,44 @@
+{# templates/login.html — Split-panel login #}
+{% extends "base.html" %}
+{% block title %}Login · TriageAI{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block content %}
+<div class="auth-layout">
+  <aside class="auth-aside">
+    <a class="nav-brand" href="{{ url_for('auth.landing') }}">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">Triage<span>AI</span></span>
+    </a>
+    <div class="auth-aside-copy">
+      <h2>Sign in to run live triage assessments</h2>
+      <p>Access the dashboard, create new cases, and review past reports.</p>
+    </div>
+    <svg class="auth-ecg" viewBox="0 0 400 80" aria-hidden="true">
+      <path d="M0,40 L60,40 L80,40 L95,10 L110,70 L125,25 L140,40 L220,40 L240,40 L255,8 L270,72 L285,22 L300,40 L400,40" />
+    </svg>
+  </aside>
+
+  <main class="auth-main">
+    <form class="auth-form" method="POST" action="{{ url_for('auth.login') }}" autocomplete="on">
+      <p class="auth-kicker">Welcome back</p>
+      <h1>Login</h1>
+      <p class="auth-sub">Use your account or the demo admin credentials.</p>
+
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required autofocus placeholder="Enter username" />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required placeholder="Enter password" />
+
+      <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+
+      <p class="auth-switch">
+        New here?
+        <a href="{{ url_for('auth.register') }}">Create an account</a>
+      </p>
+      <p class="auth-hint">Demo: <strong>admin</strong> / <strong>admin123</strong></p>
+    </form>
+  </main>
+</div>
+{% endblock %}

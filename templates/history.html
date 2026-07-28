@@ -1,0 +1,56 @@
+{# templates/history.html — Searchable assessment history #}
+{% extends "app_shell.html" %}
+{% block title %}History · TriageAI{% endblock %}
+{% block page_heading %}History{% endblock %}
+{% block page_sub %}Search and manage previous triage assessments{% endblock %}
+
+{% block app_content %}
+<section class="panel">
+  <form class="search-bar" method="GET" action="{{ url_for('dashboard.history') }}">
+    <input type="search" name="q" value="{{ q or '' }}" placeholder="Search patient, condition, severity…" />
+    <button type="submit" class="btn btn-primary">Search</button>
+    {% if q %}
+    <a href="{{ url_for('dashboard.history') }}" class="btn btn-ghost">Clear</a>
+    {% endif %}
+  </form>
+
+  {% if patients %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Patient</th>
+          <th>Date</th>
+          <th>Severity</th>
+          <th>Condition</th>
+          <th>Action</th>
+          <th>View</th>
+          <th>Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in patients %}
+        <tr>
+          <td class="cell-strong">{{ p.patient_name }}</td>
+          <td class="cell-muted">{{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+          <td><span class="badge badge-{{ p.severity|lower }}">{{ p.severity }}</span></td>
+          <td>{{ p.condition }}</td>
+          <td>{{ p.recommendation }}</td>
+          <td><a class="link-btn" href="{{ url_for('dashboard.output', patient_id=p.id) }}">View</a></td>
+          <td>
+            <form method="POST" action="{{ url_for('dashboard.delete_patient', patient_id=p.id) }}" class="inline-form" onsubmit="return confirm('Delete this assessment?');">
+              <button type="submit" class="btn-danger-text">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-box">
+    <p>{% if q %}No assessments match “{{ q }}”.{% else %}No assessments stored yet.{% endif %}</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

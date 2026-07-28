@@ -1,0 +1,64 @@
+{# templates/assessment.html — Patient intake form #}
+{% extends "app_shell.html" %}
+{% block title %}New Assessment · TriageAI{% endblock %}
+{% block page_heading %}New Assessment{% endblock %}
+{% block page_sub %}Collect details — the agent will reason and save a report{% endblock %}
+
+{% block app_content %}
+<section class="panel panel-form">
+  <form method="POST" action="{{ url_for('dashboard.assessment') }}" class="assessment-form" id="assessmentForm">
+    <div class="form-section-title">Patient details</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="patient_name">Patient Name</label>
+        <input type="text" id="patient_name" name="patient_name" required placeholder="Full name" />
+      </div>
+      <div class="form-group">
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age" min="0" max="120" required placeholder="Years" />
+      </div>
+      <div class="form-group">
+        <label for="gender">Gender</label>
+        <select id="gender" name="gender" required>
+          <option value="" disabled selected>Select</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="duration">Duration</label>
+        <input type="text" id="duration" name="duration" placeholder="e.g. 2 hours, 3 days" />
+      </div>
+    </div>
+
+    <div class="form-section-title">Clinical information</div>
+    <div class="form-grid">
+      <div class="form-group form-full">
+        <label for="symptoms">Symptoms</label>
+        <textarea id="symptoms" name="symptoms" rows="5" required placeholder="Describe symptoms in detail…"></textarea>
+      </div>
+      <div class="form-group form-full">
+        <label for="diseases">Existing Diseases</label>
+        <textarea id="diseases" name="diseases" rows="2" placeholder="e.g. diabetes, hypertension — or None"></textarea>
+      </div>
+      <div class="form-group form-full">
+        <label for="medications">Current Medications</label>
+        <textarea id="medications" name="medications" rows="2" placeholder="List current medications — or None"></textarea>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" id="submitAssessment">Run Triage Assessment</button>
+    </div>
+  </form>
+
+  <div class="loading-overlay" id="loadingOverlay" hidden>
+    <div class="loading-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Agent analyzing symptoms…</p>
+      <p class="loading-sub">Calling Ollama Cloud · Reasoning · Saving report<br />Usually a few seconds; large models can take up to 2 minutes.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

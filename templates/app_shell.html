@@ -1,0 +1,49 @@
+{# templates/app_shell.html — Authenticated layout with refined sidebar #}
+{% extends "base.html" %}
+{% block body_class %}page-app{% endblock %}
+
+{% block content %}
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <a class="sidebar-brand" href="{{ url_for('dashboard.home') }}">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">Triage<span>AI</span></span>
+    </a>
+
+    <p class="sidebar-label">Menu</p>
+    <nav class="sidebar-nav">
+      <a href="{{ url_for('dashboard.home') }}" class="{% if request.endpoint == 'dashboard.home' %}active{% endif %}">
+        <span class="nav-ico" aria-hidden="true">▦</span> Dashboard
+      </a>
+      <a href="{{ url_for('dashboard.assessment') }}" class="{% if request.endpoint == 'dashboard.assessment' %}active{% endif %}">
+        <span class="nav-ico" aria-hidden="true">＋</span> New Assessment
+      </a>
+      <a href="{{ url_for('dashboard.history') }}" class="{% if request.endpoint == 'dashboard.history' %}active{% endif %}">
+        <span class="nav-ico" aria-hidden="true">☰</span> History
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <a href="{{ url_for('auth.logout') }}" class="logout-link">
+        <span class="nav-ico" aria-hidden="true">⎋</span> Logout
+      </a>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div>
+        <h1 class="page-heading">{% block page_heading %}Dashboard{% endblock %}</h1>
+        <p class="page-sub">{% block page_sub %}{% endblock %}</p>
+      </div>
+    </header>
+    <div class="app-content">
+      {% block app_content %}{% endblock %}
+    </div>
+  </div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+</div>
+{% endblock %}

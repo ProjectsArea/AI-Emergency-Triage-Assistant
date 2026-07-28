@@ -1,0 +1,13 @@
+# AI Emergency Triage Assistant - Python dependencies
+# Install with: pip install -r requirements.txt
+
+Flask==3.0.3
+Flask-Login==0.6.3
+Flask-SQLAlchemy==3.1.1
+SQLAlchemy==2.0.32
+Werkzeug==3.0.3
+langchain==0.2.16
+langchain-community==0.2.16
+langchain-core==0.2.38
+ollama==0.3.1
+python-dotenv==1.0.1

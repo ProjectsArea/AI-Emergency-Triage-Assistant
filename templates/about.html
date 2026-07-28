@@ -1,0 +1,96 @@
+{# templates/about.html — Product story and architecture #}
+{% extends "base.html" %}
+{% block title %}About · TriageAI{% endblock %}
+{% block body_class %}page-about{% endblock %}
+
+{% block content %}
+<header class="site-nav site-nav--solid">
+  <a class="nav-brand" href="{{ url_for('auth.landing') }}">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text">Triage<span>AI</span></span>
+  </a>
+  <nav class="nav-links">
+    <a href="{{ url_for('auth.login') }}">Login</a>
+    <a href="{{ url_for('auth.register') }}" class="btn btn-nav-dark">Register</a>
+  </nav>
+</header>
+
+<main class="about-page">
+  <div class="about-hero">
+    <div class="container">
+      <p class="auth-kicker">About</p>
+      <h1>How TriageAI thinks and acts</h1>
+      <p class="section-lead">Agentic AI for emergency triage — reason, decide, then save the report.</p>
+    </div>
+  </div>
+
+  <div class="container about-body">
+    <article class="about-block">
+      <h2>What is Agentic AI?</h2>
+      <p>
+        Agentic AI goes beyond answering questions. It reasons step by step, makes a decision,
+        and performs an action — here, classifying severity and storing a structured assessment.
+      </p>
+    </article>
+
+    <article class="about-block">
+      <h2>What is Emergency Triage?</h2>
+      <p>
+        Triage sorts patients by urgency so the most critical cases receive care first.
+        Levels range from Critical to Low. This assistant supports clinicians — it does not replace them.
+      </p>
+    </article>
+
+    <article class="about-block">
+      <h2>Why this system is useful</h2>
+      <ul class="about-list">
+        <li>Consistent first-pass severity from free-text symptoms</li>
+        <li>Clear next actions: ambulance, ER, same-day visit, monitor, or rest</li>
+        <li>Auditable history in SQLite</li>
+        <li>Ollama Cloud + LangChain — no local model server required</li>
+      </ul>
+    </article>
+
+    <article class="about-block">
+      <h2>Technology stack</h2>
+      <ul class="about-list">
+        <li><strong>Backend:</strong> Python Flask + Flask-Login</li>
+        <li><strong>Frontend:</strong> HTML, CSS, JavaScript</li>
+        <li><strong>LLM:</strong> Ollama Cloud via LangChain</li>
+        <li><strong>Database:</strong> SQLite + SQLAlchemy</li>
+      </ul>
+    </article>
+
+    <article class="about-block">
+      <h2>Architecture</h2>
+      <p>Browser → Flask routes → Triage agent → Ollama Cloud → SQLite</p>
+      <div class="arch-placeholder" role="img" aria-label="Architecture diagram placeholder">
+        <div class="arch-flow">
+          <span>Browser</span>
+          <span class="arch-arrow">→</span>
+          <span>Flask</span>
+          <span class="arch-arrow">→</span>
+          <span>Agent</span>
+          <span class="arch-arrow">→</span>
+          <span>Ollama Cloud</span>
+          <span class="arch-arrow">→</span>
+          <span>SQLite</span>
+        </div>
+        <p class="arch-caption">Architecture diagram placeholder — add an image under static/images/</p>
+      </div>
+    </article>
+
+    <div class="about-cta">
+      <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Create account</a>
+      <a href="{{ url_for('auth.login') }}" class="btn btn-secondary">Login</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="brand-text">Triage<span>AI</span></span>
+    <p>Decision support only — not a medical diagnosis.</p>
+  </div>
+</footer>
+{% endblock %}

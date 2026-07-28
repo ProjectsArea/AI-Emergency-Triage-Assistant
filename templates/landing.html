@@ -1,0 +1,97 @@
+{# templates/landing.html — Hero-led landing with brand-first composition #}
+{% extends "base.html" %}
+{% block title %}AI Emergency Triage Assistant{% endblock %}
+{% block body_class %}page-landing{% endblock %}
+
+{% block content %}
+<header class="site-nav site-nav--transparent">
+  <a class="nav-brand" href="{{ url_for('auth.landing') }}">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text">Triage<span>AI</span></span>
+  </a>
+  <nav class="nav-links">
+    <a href="{{ url_for('auth.about') }}">About</a>
+    <a href="{{ url_for('auth.login') }}">Login</a>
+    <a href="{{ url_for('auth.register') }}" class="btn btn-nav">Register</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-visual" aria-hidden="true">
+    <div class="hero-glow"></div>
+    <svg class="ecg-line" viewBox="0 0 1200 200" preserveAspectRatio="none">
+      <path class="ecg-path" d="M0,100 L180,100 L220,100 L250,40 L280,160 L310,70 L340,100 L520,100 L560,100 L590,20 L620,180 L650,55 L680,100 L900,100 L940,100 L970,45 L1000,155 L1030,75 L1060,100 L1200,100" />
+    </svg>
+    <div class="hero-cross"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="brand-hero">AI Emergency Triage Assistant</p>
+    <h1>Decide urgency before the next minute matters</h1>
+    <p class="hero-lead">
+      Agentic AI that reads symptoms, ranks emergency level, and recommends the next action.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Get started</a>
+      <a href="{{ url_for('auth.login') }}" class="btn btn-ghost-light">Login</a>
+      <a href="{{ url_for('auth.about') }}" class="btn btn-ghost-light">About</a>
+    </div>
+  </div>
+</section>
+
+<section class="section intro-section">
+  <div class="container split-intro">
+    <h2>Built for first-pass emergency decisions</h2>
+    <p>
+      Capture patient details, let the cloud LLM reason through severity, and store a complete
+      triage report — so care teams get a clear next step in seconds, not guesswork.
+    </p>
+  </div>
+</section>
+
+<section class="section features-section">
+  <div class="container">
+    <div class="section-head">
+      <h2>What it does</h2>
+      <p class="section-lead">Four capabilities that turn symptoms into structured action.</p>
+    </div>
+    <div class="feature-rail">
+      <article class="feature-row">
+        <span class="feature-num">01</span>
+        <div>
+          <h3>Agentic reasoning</h3>
+          <p>The model weighs symptoms, duration, history, and medications before deciding.</p>
+        </div>
+      </article>
+      <article class="feature-row">
+        <span class="feature-num">02</span>
+        <div>
+          <h3>Severity classification</h3>
+          <p>Labels each case Critical, High, Medium, or Low with a confidence score.</p>
+        </div>
+      </article>
+      <article class="feature-row">
+        <span class="feature-num">03</span>
+        <div>
+          <h3>Clear next actions</h3>
+          <p>Recommends ambulance, ER, same-day visit, monitoring, or rest.</p>
+        </div>
+      </article>
+      <article class="feature-row">
+        <span class="feature-num">04</span>
+        <div>
+          <h3>Searchable history</h3>
+          <p>Every assessment is saved to SQLite for review, download, and follow-up.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="brand-text">Triage<span>AI</span></span>
+    <p>Decision support only — not a medical diagnosis.</p>
+  </div>
+</footer>
+{% endblock %}
